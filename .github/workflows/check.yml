@@ -1,0 +1,91 @@
+name: check
+
+on:
+  pull_request:
+    paths: ["apps/**", "schema/**", "scripts/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema
+
+      - name: Find the changed listings
+        id: changed
+        run: |
+          files=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'apps/*/app.yml' | tr '\n' ' ')
+          # a change to the schema or scripts re-checks every listing
+          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- schema scripts | grep -q .; then
+            files=$(ls apps/*/app.yml | tr '\n' ' ')
+          fi
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+      - name: Validate
+        id: validate
+        if: steps.changed.outputs.files != ''
+        run: |
+          set +e
+          python3 scripts/validate.py ${{ steps.changed.outputs.files }} --workdir "$RUNNER_TEMP/checkouts" --summary "$RUNNER_TEMP/summary.md"
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Build the images
+        id: build
+        if: steps.changed.outputs.files != '' && steps.validate.outputs.rc == '0'
+        run: |
+          set +e
+          : > "$RUNNER_TEMP/build.md"
+          for f in ${{ steps.changed.outputs.files }}; do
+            id=$(python3 -c "import yaml,sys; d=yaml.safe_load(open(sys.argv[1])); print(d['id'], d.get('path','.'))" "$f")
+            set -- $id
+            dir="$RUNNER_TEMP/checkouts/$1/$2"
+            compose=$(ls "$dir"/compose.yaml "$dir"/compose.yml "$dir"/docker-compose.yaml "$dir"/docker-compose.yml 2>/dev/null | head -1)
+            if docker compose -f "$compose" build > "$RUNNER_TEMP/build-$1.log" 2>&1; then
+              echo "- \`$1\`: images build" >> "$RUNNER_TEMP/build.md"
+            else
+              echo "- \`$1\`: **images did not build** (a maintainer will look; the last lines of the log are in the job)" >> "$RUNNER_TEMP/build.md"
+              tail -n 30 "$RUNNER_TEMP/build-$1.log"
+              echo "failed=1" >> "$GITHUB_OUTPUT"
+            fi
+          done
+          exit 0
+
+      - name: Comment the summary
+        if: always() && steps.changed.outputs.files != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          FORK: ${{ github.event.pull_request.head.repo.fork }}
+        run: |
+          {
+            echo "## Store check"
+            echo
+            cat "$RUNNER_TEMP/summary.md" 2>/dev/null || echo "No summary."
+            echo
+            echo "**Images**"
+            echo
+            cat "$RUNNER_TEMP/build.md" 2>/dev/null || echo "- not built"
+            echo
+            echo "_CI informs; a maintainer reviews and merges._"
+          } > "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+          # a pull request from a fork gets a read-only token: the summary stays in the job
+          if [ "$FORK" != "true" ]; then
+            gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/comment.md" --edit-last --create-if-none \
+              || gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/comment.md"
+          fi
+
+      - name: Fail on problems
+        if: steps.changed.outputs.files != '' && steps.validate.outputs.rc != '0'
+        run: exit 1
