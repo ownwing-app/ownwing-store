@@ -1,6 +1,6 @@
 # OwnWing Store
 
-Community apps for [OwnWing](https://github.com/anasdorbani/ownwing), your agentic private cloud.
+Community apps for [OwnWing](https://github.com/ownwing-app/ownwing), your agentic private cloud.
 
 People build their own apps for OwnWing (recipes, chores, a budget, a reading list), mostly with
 their coding agent. The Store is where they share them. Anyone can find one and add it to their own
@@ -40,7 +40,7 @@ name: Links
 summary: Bookmarks for the household, and your own
 description: |
   ...
-repo: https://github.com/anasdorbani/ownwing
+repo: https://github.com/ownwing-app/ownwing
 ref: 8fe287c8f896304a56d1f342114d9f8238728cca
 path: extensions/example
 author: { name: OwnWing, github: anasdorbani }
@@ -59,7 +59,7 @@ reviewed is what installs.
 ## Privacy
 
 No tracking, no accounts, no download counts. The catalog is a static file
-(`https://anasdorbani.github.io/ownwing-store/index.json`) that your OwnWing fetches and caches for
+(`https://store.ownwing.app/index.json`) that your OwnWing fetches and caches for
 an hour. Installing is a `git clone` of the app's public repository. The Store never learns who
 installs what. Every app runs on your server, keeps its data in your data folder and signs in with
 your OwnWing ID.
@@ -68,7 +68,7 @@ your OwnWing ID.
 
 | App | What | Source |
 |---|---|---|
-| Links | Bookmarks for the household, and your own | [OwnWing repository](https://github.com/anasdorbani/ownwing/tree/main/extensions/example) |
+| Links | Bookmarks for the household, and your own | [OwnWing repository](https://github.com/ownwing-app/ownwing/tree/main/extensions/example) |
 
 The table is kept by hand; the catalog on ownwing.app is the full list.
 

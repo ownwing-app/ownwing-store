@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://anasdorbani.github.io/ownwing-store/schema/app.schema.json",
+  "$id": "https://store.ownwing.app/schema/app.schema.json",
   "title": "OwnWing Store listing (apps/<id>/app.yml)",
   "type": "object",
   "required": ["id", "name", "summary", "description", "repo", "ref", "author", "license", "categories"],

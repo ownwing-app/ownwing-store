@@ -14,9 +14,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 APP_SCHEMA = ROOT / "schema" / "app.schema.json"
-OWNWING_REPO = "https://github.com/anasdorbani/ownwing"
+OWNWING_REPO = "https://github.com/ownwing-app/ownwing"
 MANIFEST_SCHEMA_URL = (
-    "https://raw.githubusercontent.com/anasdorbani/ownwing/main/extensions/schema/ownwing-extension.schema.json"
+    "https://raw.githubusercontent.com/ownwing-app/ownwing/main/extensions/schema/ownwing-extension.schema.json"
 )
 COMPOSE_NAMES = ("compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml")
 # the stack's own folders: what OwnWing creates for every extension, not a host path of the author's

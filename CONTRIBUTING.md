@@ -1,6 +1,6 @@
 # List your app in the OwnWing Store
 
-An app here is an OwnWing extension (see [docs/extensions.md](https://github.com/anasdorbani/ownwing/blob/main/docs/extensions.md))
+An app here is an OwnWing extension (see [docs/extensions.md](https://github.com/ownwing-app/ownwing/blob/main/docs/extensions.md))
 whose source is public. The Store holds one small file per app, `apps/<id>/app.yml`, that names
 your repository and an exact commit. Everything else (icon, colour, roles, what it asks of the
 machine) is read from your `ownwing-extension.json` at that commit.

@@ -6,7 +6,7 @@ description: |
   Signs in with OwnWing ID, keeps its data on your machine, and draws its screens natively
   on the web, iPhone and Android. This is the example extension that ships with OwnWing:
   copy it to start your own app.
-repo: https://github.com/anasdorbani/ownwing
+repo: https://github.com/ownwing-app/ownwing
 ref: 8fe287c8f896304a56d1f342114d9f8238728cca
 path: extensions/example
 author: { name: OwnWing, github: anasdorbani }
