@@ -7,7 +7,7 @@ description: |
   on the web, iPhone and Android. This is the example extension that ships with OwnWing:
   copy it to start your own app.
 repo: https://github.com/ownwing-app/ownwing
-ref: f81b6b9d548d2b49a4d9decdda00f12db3348480
+ref: 89d582a3c67467ca34cdd52eb69c990baf84ab8b
 path: extensions/example
 author: { name: OwnWing, github: anasdorbani }
 license: MIT
