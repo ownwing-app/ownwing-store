@@ -9,6 +9,6 @@ description: |
 repo: https://github.com/ownwing-app/ownwing
 ref: 00188039393e1c23ff4922fe9c6c6b062be06ee8
 path: extensions/example
-author: { name: OwnWing, github: anasdorbani }
+author: { name: OwnWing, github: ownwing-app }
 license: MIT
 categories: [productivity]
