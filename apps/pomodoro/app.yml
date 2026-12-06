@@ -9,7 +9,7 @@ description: |
   draws its screens natively on the web, iPhone and Android. This is the example extension that ships
   with OwnWing: copy it to start your own app.
 repo: https://github.com/ownwing-app/ownwing
-ref: bd81d15ca6bb2f6946ca52230e12761c27cb14ae
+ref: 14b690b22a98de38b0c83632f091ced29379e3f8
 path: extensions/pomodoro
 author: { name: OwnWing, github: ownwing-app }
 license: MIT
