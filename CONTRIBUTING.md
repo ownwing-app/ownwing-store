@@ -33,9 +33,13 @@ steps).
    author: { name: Your Name, github: your-handle }
    license: MIT                # SPDX id, OSI-approved
    categories: [home, food]    # home family finance food health media productivity education utilities developer other
-   screenshots: [docs/shot-1.png]   # optional: paths in your repo at that commit
    needs: []                   # docker-socket, host-mounts, gpu: only what your compose file really asks for
    ```
+
+   Your app's presentation (the feature graphic, 4 to 8 captioned screenshots on the web, iPhone and
+   Android, light and dark, and what's new) lives in your repository, in the extension's `store/` folder
+   (`store/listing.json` and its WebP pictures), and is read at `ref`: your coding agent makes it with the
+   app (OwnWing's `ownwing-store-listing` skill), and `./ownwing ext publish` writes this file from it.
 
 3. Check it locally (Python 3 with PyYAML and jsonschema): `python3 scripts/validate.py apps/<id>/app.yml`
 4. Open a pull request. CI validates the listing, fetches your repository at `ref`, validates the

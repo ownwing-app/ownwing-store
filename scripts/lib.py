@@ -272,10 +272,33 @@ def inspect(listing, work):
             names = list((yaml.safe_load(cf.read_text()) or {}).get("services") or {})
             if svc and svc not in names:
                 problems.append(f"manifest service {svc!r} is not a service in {cf.name}")
-    for s in listing.get("screenshots", []) or []:
-        if not (d / s).is_file():
-            problems.append(f"screenshot {s} is not in the repository at that commit")
+    check_presentation(d, problems, warnings)
     return dict(commit=commit, date=date, manifest=m, asks=asks, problems=problems, warnings=warnings, dir=d, compose=cf)
+
+
+def check_presentation(d, problems, warnings):
+    """The app's presentation travels with it: store/listing.json and its pictures, at the listed commit (OwnWing's
+    tools/agent/design/store.md § The listing; its ownwing-store-listing skill makes them, ownwing.app shows them)."""
+    f = d / "store" / "listing.json"
+    if not f.is_file():
+        warnings.append("no store/listing.json: its Store page will have no feature graphic, screenshots or what's new")
+        return
+    try:
+        listing = json.loads(f.read_text())
+    except ValueError as e:
+        problems.append(f"store/listing.json is not valid JSON: {e}")
+        return
+    shots = listing.get("screenshots") if isinstance(listing, dict) else None
+    if not isinstance(shots, list) or not 4 <= len(shots) <= 8:
+        problems.append("store/listing.json: 4 to 8 screenshots")
+        return
+    names = [f"feature-{t}.webp" for t in ("light", "dark")] + [f"shot-{i}-{t}.webp" for i in range(1, len(shots) + 1) for t in ("light", "dark")]
+    for n in names:
+        p = d / "store" / n
+        if not p.is_file():
+            problems.append(f"store/{n} is missing (make the pictures again)")
+        elif p.read_bytes()[8:12] != b"WEBP" or p.stat().st_size > 1_500_000:
+            problems.append(f"store/{n}: a WebP picture of at most 1.5 MB")
 
 
 def tmpdir():

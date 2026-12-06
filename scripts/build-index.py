@@ -18,7 +18,6 @@ def entry(listing, res):
     m = res["manifest"]
     a = dict(listing)
     a["path"] = listing.get("path", ".")
-    a.setdefault("screenshots", [])
     a.setdefault("needs", [])
     a["commit"] = res["commit"]
     a["updated"] = res["date"]

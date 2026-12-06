@@ -52,12 +52,6 @@
       "uniqueItems": true,
       "items": { "enum": ["home", "family", "finance", "food", "health", "media", "productivity", "education", "utilities", "developer", "other"] }
     },
-    "screenshots": {
-      "description": "Paths in the repository at ref (optional).",
-      "type": "array",
-      "maxItems": 8,
-      "items": { "type": "string", "maxLength": 200, "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_./-]*\\.(png|jpg|jpeg|webp|gif)$" }
-    },
     "needs": {
       "description": "What the app asks of the machine beyond the ordinary; must match what its compose file does.",
       "type": "array",
