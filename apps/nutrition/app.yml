@@ -1,0 +1,19 @@
+id: nutrition
+name: "Nutrition"
+summary: "Track food, calories and nutrients privately, with a coach that adapts"
+description: |
+  Log what you eat by meal from the USDA food database, your own foods and recipes, or a barcode, and see calories, protein, carbs, fat and 40 more nutrients against your targets. Weigh in, measure, add water and exercise, or let your iPhone bring energy burned, steps, workouts and weight from Apple Health, and run intermittent fasts with a live countdown on the Lock Screen and Android's notification.
+  
+  Browse a gallery of recipes with pictures: what to buy, how to cook, how long each keeps, for as many portions as you like. Put them on your week, or cook once for several days: a meal prep multiplies the amounts, writes the shopping list, orders the steps so the oven and the pots work side by side, and says what goes in the fridge and what in the freezer.
+  
+  The coach works out what you really burn from what you eat and weigh, and moves your targets once a week toward your goal, never by more than 300 kcal.
+  
+  Your AI app can log a meal from a photo or a sentence through OwnWing's connection for agents; Nutrition itself runs no model and asks Open Food Facts only when you look a product up.
+  
+  Signs in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.
+repo: https://github.com/ownwing-app/ownwing-nutrition
+ref: 34f958f44b435ab02852f5033c5325d54590def5
+path: .
+author: { name: "anasdorbani", github: anasdorbani }
+license: MIT
+categories: [food, health]
