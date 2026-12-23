@@ -44,6 +44,8 @@ steps).
 3. Check it locally (Python 3 with PyYAML and jsonschema): `python3 scripts/validate.py apps/<id>/app.yml`
 4. Open a pull request. CI validates the listing, fetches your repository at `ref`, validates the
    manifest, looks at your compose file, builds the images and comments what the app asks for.
+   The images are built with your extension at `extensions/<id>/` in a clone of OwnWing's `main`, and
+   can read that clone and nothing else; the check fails when they don't build.
    A maintainer reads it and merges.
 
 To update your app, open a pull request that changes `ref` (and anything else that changed).
