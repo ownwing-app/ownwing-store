@@ -1,0 +1,15 @@
+id: reads-host
+name: Pomodoro
+summary: A focus timer with tasks, goals and stats, on every device
+description: |
+  Work in focused rounds with short and long breaks, follow your tasks and daily goal, and see your streaks and history. A timer started on the phone runs on the web too.
+
+  The Lock Screen, the Dynamic Island and Android's notification show it with pause, resume and skip, and an idle mode turns the phone or tablet into a desk clock.
+
+  Signs in with OwnWing, keeps its data on your machine, and draws its screens natively on the web, iPhone and Android. This is the example extension that ships with OwnWing: copy it to start your own app.
+repo: https://github.com/ownwing-app/ownwing-store
+ref: 99409ef6084ee1c4ed20efd85051e1df18152315
+path: try/reads-host
+author: { name: OwnWing, github: ownwing-app }
+license: MIT
+categories: [productivity]
