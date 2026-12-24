@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://store.ownwing.app/schema/app.schema.json",
-  "title": "OwnWing Store listing (apps/<id>/app.yml)",
+  "title": "OwnWing Community apps listing (apps/<id>/app.yml)",
   "type": "object",
   "required": ["id", "name", "summary", "description", "repo", "ref", "author", "license", "categories"],
   "additionalProperties": false,
   "properties": {
     "id": {
-      "description": "The extension's manifest id; lowercase, unique in the Store.",
+      "description": "The extension's manifest id; lowercase, unique in Community apps.",
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]{1,31}$"
     },
