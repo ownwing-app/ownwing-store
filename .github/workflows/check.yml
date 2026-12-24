@@ -58,7 +58,7 @@ jobs:
           FORK: ${{ github.event.pull_request.head.repo.fork }}
         run: |
           {
-            echo "## Store check"
+            echo "## Community apps check"
             echo
             cat "$RUNNER_TEMP/summary.md" 2>/dev/null || echo "No summary."
             echo

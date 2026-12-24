@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Store listings: validate.py apps/<id>/app.yml [...] [--summary FILE] [--workdir DIR]
+"""Validate Community apps listings: validate.py apps/<id>/app.yml [...] [--summary FILE] [--workdir DIR]
 
 --workdir keeps each fetched checkout in DIR/<id>/ (CI builds the images from there).
 
@@ -19,7 +19,7 @@ def summarize(listing, res, problems):
     L.append(f"- Source: {listing.get('repo')} at `{res['commit'][:12]}`, path `{listing.get('path', '.')}`")
     L.append(f"- Licence: {listing.get('license')}; version {m.get('version', '?')}; author {listing.get('author', {}).get('name', '?')}")
     L.append(f"- Draws its screens on: {', '.join(lib.platforms(m)) or 'the web only (its own pages)'}")
-    L += ["", "**Asks of OwnWing ID**", ""]
+    L += ["", "**Asks of OwnWing**", ""]
     roles = (m.get("auth") or {}).get("roles") or {}
     L += [f"- role `{k}`: {v}" for k, v in roles.items()] or ["- (none)"]
     if (m.get("auth") or {}).get("adminOnly"):

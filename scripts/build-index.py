@@ -56,12 +56,16 @@ def main():
     (SITE / "schema").mkdir(exist_ok=True)
     (SITE / "schema" / "app.schema.json").write_text(lib.APP_SCHEMA.read_text())
     (SITE / "index.html").write_text(
-        '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>OwnWing Store index</title>"
-        '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem}</style>'
-        '<h1>OwnWing Store</h1><p>This is the Store\'s machine-readable index (<a href="index.json">index.json</a>), '
-        f'{len(apps)} app{"" if len(apps) == 1 else "s"}.</p>'
-        '<p>Browse the catalog at <a href="https://ownwing.app/apps/">ownwing.app/apps</a>.</p>\n'
+        '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        "<title>OwnWing Community apps</title>"
+        "<style>body{margin:0;min-height:100vh;display:grid;place-content:center;background:#3667F6;color:#fff;"
+        "font:500 18px/1.5 Geist,system-ui,sans-serif;padding:24px}main{max-width:34rem}h1{font:800 48px/1 Gabarito,system-ui,"
+        "sans-serif;letter-spacing:-.035em;margin:0 0 16px}p{margin:0 0 12px}a{color:inherit}"
+        ".b{display:inline-block;margin-top:12px;padding:13px 22px;border-radius:99px;background:#FFC83D;color:#14183D;"
+        "font-weight:700;text-decoration:none}</style>"
+        f'<main><h1>Community apps</h1><p>This address holds the list OwnWing reads (<a href="index.json">index.json</a>): '
+        f'{len(apps)} app{"" if len(apps) == 1 else "s"}. The apps themselves, with pictures, are on ownwing.app.</p>'
+        '<a class="b" href="https://ownwing.app/apps/">See the apps</a></main>\n'
     )
     print(f"wrote {SITE / 'index.json'}: {len(apps)} app(s)")
     return 0

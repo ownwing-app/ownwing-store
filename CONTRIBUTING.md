@@ -1,7 +1,7 @@
-# List your app in the OwnWing Store
+# Publish your app in Community apps
 
 An app here is an OwnWing extension (see [docs/extensions.md](https://github.com/ownwing-app/ownwing/blob/main/docs/extensions.md))
-whose source is public. The Store holds one small file per app, `apps/<id>/app.yml`, that names
+whose source is public. This repository holds one small file per app, `apps/<id>/app.yml`, that names
 your repository and an exact commit. Everything else (icon, colour, roles, what it asks of the
 machine) is read from your `ownwing-extension.json` at that commit.
 
@@ -39,7 +39,7 @@ steps).
    Your app's presentation (the feature graphic, 4 to 8 captioned screenshots on the web, iPhone and
    Android, light and dark, and what's new) lives in your repository, in the extension's `store/` folder
    (`store/listing.json` and its WebP pictures), and is read at `ref`: your coding agent makes it with the
-   app (OwnWing's `ownwing-store-listing` skill), and `./ownwing ext publish` writes this file from it.
+   app (OwnWing's `ownwing-app-listing` skill), and `./ownwing ext publish` writes this file from it.
 
 3. Check it locally (Python 3 with PyYAML and jsonschema): `python3 scripts/validate.py apps/<id>/app.yml`
 4. Open a pull request. CI validates the listing, fetches your repository at `ref`, validates the
@@ -59,7 +59,7 @@ To update your app, open a pull request that changes `ref` (and anything else th
 - The compose file publishes no host port (the proxy is the way in) and is not privileged. The
   Docker socket, host paths outside the install's data folders and GPU devices are allowed only
   when `needs` says so; they are shown to people in red before they install.
-- Sign-in is OwnWing ID. No own passwords, no own accounts.
+- Sign-in is OwnWing's. No own passwords, no own accounts.
 - No tracking, no ads, no calling home. Network access the app needs for its job (a recipe site, a
   weather API) should be described in the `description`.
 - Be honest in the listing: what it does, what it asks for.

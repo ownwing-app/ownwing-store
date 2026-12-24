@@ -226,7 +226,7 @@ def asks_problems(asks, needs):
     seen = set()
     for need, text in asks:
         if need in ("ports", "privileged"):
-            problems.append(text + " (not allowed in the Store)")
+            problems.append(text + " (not allowed in Community apps)")
         elif need and need not in declared:
             problems.append(f"{text}, but `needs` does not list `{need}`")
         if need:
@@ -278,10 +278,10 @@ def inspect(listing, work):
 
 def check_presentation(d, problems, warnings):
     """The app's presentation travels with it: store/listing.json and its pictures, at the listed commit (OwnWing's
-    tools/agent/design/store.md § The listing; its ownwing-store-listing skill makes them, ownwing.app shows them)."""
+    tools/agent/design/community-apps.md § The listing; its ownwing-app-listing skill makes them, ownwing.app shows them)."""
     f = d / "store" / "listing.json"
     if not f.is_file():
-        warnings.append("no store/listing.json: its Store page will have no feature graphic, screenshots or what's new")
+        warnings.append("no store/listing.json: its page will have no feature graphic, screenshots or what's new")
         return
     try:
         listing = json.loads(f.read_text())
