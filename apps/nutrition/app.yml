@@ -12,7 +12,7 @@ description: |
   
   Signs in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.
 repo: https://github.com/ownwing-app/ownwing-nutrition
-ref: eaea872a0ed95560ad649b85f38496a18e432817
+ref: 045545114a42f86e906b0cbc64d44641767a39bb
 path: .
 author: { name: "anasdorbani", github: anasdorbani }
 license: MIT
