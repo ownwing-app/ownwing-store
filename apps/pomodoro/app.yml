@@ -8,7 +8,7 @@ description: |
 
   Signs in with OwnWing, keeps its data on your machine, and draws its screens natively on the web, iPhone and Android. This is the example extension that ships with OwnWing: copy it to start your own app.
 repo: https://github.com/ownwing-app/ownwing
-ref: 4c741d3e8d2b431fd87a18f40203bb5d2b3f088f
+ref: b874788d6dd37bea3806b78bc58efb1f847d5ab5
 path: extensions/pomodoro
 author: { name: OwnWing, github: ownwing-app }
 license: MIT
